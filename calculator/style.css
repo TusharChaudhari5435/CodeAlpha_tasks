@@ -1,0 +1,263 @@
+:root {
+    --bg-color: #0f172a;
+    /* Deep blue-slate background */
+    --calc-bg: rgba(30, 41, 59, 0.7);
+    /* Glassy dark container */
+    --display-bg: rgba(0, 0, 0, 0.2);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #3b82f6;
+    /* Blue accent */
+    --accent-hover: #2563eb;
+    --op-color: #f59e0b;
+    /* Amber/Orange for operators */
+    --op-hover: #d97706;
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --danger-color: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    /* Prevent scroll on some mobile views */
+}
+
+.calculator-container {
+    background: var(--calc-bg);
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calculator {
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 5px;
+}
+
+.brand {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.model {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.display {
+    background: var(--display-bg);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    min-height: 1.5rem;
+    margin-bottom: 5px;
+    font-weight: 300;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.1;
+    word-break: break-all;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    height: 60px;
+    border-radius: 16px;
+    /* Squircle */
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+/* Scientific Keys - Subtle Difference */
+.btn-sci {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.btn-sci:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Specific Button Colors */
+.btn-orange[data-action="calculate"] {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-orange[data-action="calculate"]:hover {
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
+}
+
+.btn-orange {
+    color: var(--op-color);
+    font-size: 1.4rem;
+}
+
+.btn-orange:not([data-action="calculate"]):hover {
+    color: var(--op-hover);
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.btn-gray[data-action="clear"],
+.btn-gray[data-action="delete"] {
+    color: var(--danger-color);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.btn-gray[data-action="clear"]:hover,
+.btn-gray[data-action="delete"]:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.btn-zero {
+    grid-column: span 2;
+    border-radius: 16px;
+    justify-content: flex-start;
+    padding-left: 28px;
+}
+
+/* Active State Animation Effect */
+@keyframes clickPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+.btn:active {
+    animation: clickPulse 0.3s ease-out;
+}
+
+@media (max-width: 480px) {
+    .calculator-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        padding: 15px;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .calculator {
+        width: 100%;
+        height: 90%;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .display {
+        flex-grow: 1;
+        margin-top: 0;
+    }
+
+    .btn {
+        height: 55px;
+        /* Slightly smaller on mobile to fit */
+    }
+}
